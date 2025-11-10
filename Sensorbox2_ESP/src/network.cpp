@@ -70,13 +70,15 @@ bool isValidInput(String input) {
   // Check if the input contains only alphanumeric characters, underscores, and hyphens
   for (char c : input) {
     if (!isalnum(c) && c != '_' && c != '-') {
-      return false;
+    //   return false;
+      return true;
     }
   }
   return true;
 }
 
-static uint8_t CliState = 0;
+// LBR static uint8_t CliState = 0;
+static uint8_t CliState = 4;
 #ifdef SENSORBOX_VERSION
 void ProvisionCli(HardwareSerial &s) {
 //void ProvisionCli(HardwareSerial &s = &Serial) {
@@ -128,7 +130,15 @@ void ProvisionCli(HWCDC &s = Serial) {
     } else if (CliState == 4) {
         s.println("WiFi credentials stored.");
         WiFi.mode(WIFI_STA);                // Set Station Mode
-        WiFi.begin(Router_SSID, Router_Pass);   // Configure Wifi with credentials
+        // WiFi.begin(Router_SSID, Router_Pass);   // Configure Wifi with credentials
+// MAC @ Freebox Delta Wifi 2.4Ghz = BSSID
+const uint8_t bssid_u8[6] = {0xDC,0x00,0xB0,0xA5,0x9D,0xF0}; // Repeteur Free
+      // WiFi.begin(); 
+        s.println("before WiFi.begin.");
+      WiFi.begin( "Bourdel-2.4Ghz", "B76C301069", 0, bssid_u8);
+        s.println("after WiFi.begin.");
+
+
         CliState++;
     }
 

@@ -1,3 +1,20 @@
+NOTES LBR
+=========
+fork from https://github.com/SmartEVSE/Sensorbox-2.git
+config:
+git remote add upstream https://github.com/SmartEVSE/Sensorbox-2.git
+
+git remote -v
+
+use:
+* PULL from upstream (original repo)
+
+git rebase upstream/main
+
+* PUSH from origin (my repo)
+
+git push origin dev_laurent
+
 # Sensorbox-2
 Sensorbox2 measures the current(A) and current direction for up to three phases with CT's and a MAINS voltage input.
 It can also receive these measurements directly from a (D)SMR5 smart meters P1 port.
